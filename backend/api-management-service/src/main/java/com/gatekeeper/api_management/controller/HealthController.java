@@ -1,8 +1,7 @@
 package com.gatekeeper.api_management.controller;
 
-import com.gatekeeper.api_management.dto.HealthResponse;
+import com.gatekeeper.api_management.dto.response.HealthResponse;
 import com.gatekeeper.api_management.service.HealthService;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;

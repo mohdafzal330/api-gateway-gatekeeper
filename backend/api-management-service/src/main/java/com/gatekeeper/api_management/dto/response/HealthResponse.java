@@ -1,4 +1,4 @@
-package com.gatekeeper.api_management.dto;
+package com.gatekeeper.api_management.dto.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
