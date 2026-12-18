@@ -9,7 +9,10 @@ import lombok.Setter;
 @Setter
 @Getter
 public class RouteAllowedMethod {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "route_pk")
+    private ApiRoute apiRoute;
+
+    private String httpMethod;
 }
