@@ -6,6 +6,9 @@ import lombok.Setter;
 import org.springframework.http.HttpStatus;
 
 import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 @Setter
 @Getter
@@ -13,6 +16,7 @@ import java.time.LocalDateTime;
 public class ExceptionResponse {
     private HttpStatus status;
     private String message;
+    private Map<String, String> errors = new LinkedHashMap<>();
     private String path;
     private LocalDateTime timestamp;
 }

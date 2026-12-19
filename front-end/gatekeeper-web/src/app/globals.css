@@ -1,26 +1,163 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Theming
+ * -------
+ * Components use semantic tokens (bg-ink-*, text-fg, text-muted, border-contrast/…)
+ * whose values come from the --gk-* variables below. The active theme is set as
+ * data-theme="light" | "dark" on <html> by the inline script in app/layout.tsx.
+ * Any subtree can pin a theme with its own data-theme attribute.
+ */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --gk-ink-950: #05070d; /* page */
+  --gk-ink-900: #0a0e18; /* raised surface */
+  --gk-ink-850: #0e1320;
+  --gk-ink-800: #131a2a;
+  --gk-ink-700: #1e2738;
+  --gk-ink-600: #2c374c;
+
+  --gk-fg: #ffffff; /* headings */
+  --gk-fg-strong: #e2e8f0;
+  --gk-fg-soft: #cbd5e1;
+  --gk-muted: #94a3b8; /* body copy */
+  --gk-subtle: #64748b;
+  --gk-faint: #475569;
+  --gk-contrast: #ffffff; /* base for translucent lines and fills */
+  --gk-accent: #b3a6ff; /* accent text */
+
+  --gk-gradient-from: #b3a6ff;
+  --gk-gradient-to: #2dd4ee;
+  --gk-grid-line: rgb(255 255 255 / 0.04);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --gk-ink-950: #f6f7fb;
+  --gk-ink-900: #ffffff;
+  --gk-ink-850: #f8f9fc;
+  --gk-ink-800: #eef1f6;
+  --gk-ink-700: #e2e7ef;
+  --gk-ink-600: #cbd3e0;
+
+  --gk-fg: #0b1020;
+  --gk-fg-strong: #1e293b;
+  --gk-fg-soft: #334155;
+  --gk-muted: #4b5568;
+  --gk-subtle: #6b7489;
+  --gk-faint: #9aa3b5;
+  --gk-contrast: #0f172a;
+  --gk-accent: #6844f5;
+
+  --gk-gradient-from: #6844f5;
+  --gk-gradient-to: #0891b2;
+  --gk-grid-line: rgb(15 23 42 / 0.05);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --color-ink-950: var(--gk-ink-950);
+  --color-ink-900: var(--gk-ink-900);
+  --color-ink-850: var(--gk-ink-850);
+  --color-ink-800: var(--gk-ink-800);
+  --color-ink-700: var(--gk-ink-700);
+  --color-ink-600: var(--gk-ink-600);
+
+  --color-fg: var(--gk-fg);
+  --color-fg-strong: var(--gk-fg-strong);
+  --color-fg-soft: var(--gk-fg-soft);
+  --color-muted: var(--gk-muted);
+  --color-subtle: var(--gk-subtle);
+  --color-faint: var(--gk-faint);
+  --color-contrast: var(--gk-contrast);
+  --color-accent: var(--gk-accent);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  /* Brand (same in both themes) */
+  --color-brand-300: #b3a6ff;
+  --color-brand-400: #9483ff;
+  --color-brand-500: #7c5cff;
+  --color-brand-600: #6844f5;
+  --color-signal-400: #2dd4ee;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+  --animate-flow: flow 2.4s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+  }
+  @keyframes flow {
+    from { stroke-dashoffset: 24; }
+    to { stroke-dashoffset: 0; }
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--gk-ink-950);
+  color: var(--gk-fg-strong);
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-brand-500) 45%, transparent);
+  color: white;
+}
+
+/* Faint grid used behind hero sections */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--gk-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--gk-grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--gk-gradient-from), var(--gk-gradient-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Landing page: glide to #sections and reveal content on the way (see scroll-reveal.tsx) */
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-smooth-scroll]) {
+    scroll-behavior: smooth;
+  }
+  [data-reveal="pending"] {
+    opacity: 0;
+  }
+  [data-reveal="shown"] {
+    animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
 }

@@ -14,4 +14,6 @@ public interface OrganizationRepository extends JpaRepository<Organization, Long
     List<Organization> findAllByStatusNot(String status);
 
     Optional<Organization> findByIdAndStatusNot(Long id, String status);
+
+    Optional<Organization> findByIdAndStatus(Long id, String status);
 }

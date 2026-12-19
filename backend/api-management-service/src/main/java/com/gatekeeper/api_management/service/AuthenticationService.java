@@ -47,7 +47,7 @@ public class AuthenticationService {
         if(!user.getEnabled() || !passwordEncoder.matches(request.getPassword(),user.getPasswordHash())){
             throw invalidCredentials();
         }
-        if(user.getOrganization() != null && user.getOrganization().getStatus().equals(OrganizationStatus.ACTIVE.toString())){
+        if(user.getOrganization() != null && !user.getOrganization().getStatus().equals(OrganizationStatus.ACTIVE.toString())){
             throw new ApiException(HttpStatus.FORBIDDEN, "Organization is not active");
         }
 

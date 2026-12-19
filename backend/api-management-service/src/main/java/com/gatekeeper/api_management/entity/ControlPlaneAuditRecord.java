@@ -6,8 +6,8 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 
-//@Entity
-//@Table(name = "control_plane_audit_records")
+@Entity
+@Table(name = "control_plane_audit_records")
 @Setter
 @Getter
 public class ControlPlaneAuditRecord {
@@ -16,7 +16,7 @@ public class ControlPlaneAuditRecord {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "organizationId")
+    @JoinColumn(name = "organization_id")
     private Organization organization;
 
     private String actor;
@@ -24,11 +24,8 @@ public class ControlPlaneAuditRecord {
     private String resourceType;
     private String resourceId;
     private String correlationId;
-
     private Long durationMs;
-
     private String result;
     private String details;
-
     private LocalDateTime createdAt;
 }

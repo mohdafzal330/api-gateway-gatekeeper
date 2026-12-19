@@ -6,8 +6,8 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 
-//@Entity
-//@Table(name = "route_header_rules")
+@Entity
+@Table(name = "route_header_rules")
 @Setter
 @Getter
 public class RouteHeaderRule {
@@ -16,8 +16,8 @@ public class RouteHeaderRule {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "route_pk")
-    private ApiRoute apiRoute;
+    @JoinColumn(name = "route_pk", nullable = false)
+    private ApiRoute route;
 
     private String direction;
     private String action;
